@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard BI Bancario - Resumen Ejecutivo</title>
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- DataTables CSS -->
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.13.7/css/dataTables.bootstrap5.min.css">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="/">
+                <i class="fas fa-chart-line"></i>
+                Dashboard BI Bancario
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="/">
+                            <i class="fas fa-home"></i> Home
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/productos.html">
+                            <i class="fas fa-box"></i> Productos
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/riesgo.html">
+                            <i class="fas fa-exclamation-triangle"></i> Riesgo
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/clientes.html">
+                            <i class="fas fa-users"></i> Clientes
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/estrategicos.html">
+                            <i class="fas fa-rocket"></i> Estratégicos
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/docs" target="_blank">
+                            <i class="fas fa-book"></i> API Docs
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HEADER -->
+    <div class="page-header">
+        <div class="container">
+            <h1><i class="fas fa-chart-pie"></i> Resumen Ejecutivo</h1>
+            <p>Dashboard de KPIs principales y métricas clave del negocio bancario</p>
+        </div>
+    </div>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <div class="container my-4">
+        <!-- KPI CARDS -->
+        <div class="row mb-4" id="kpi-cards">
+            <!-- Las cards se llenarán dinámicamente -->
+        </div>
+
+        <!-- GRÁFICOS PRINCIPALES -->
+        <div class="row">
+            <!-- EVOLUCIÓN MENSUAL -->
+            <div class="col-lg-8 mb-4">
+                <div class="chart-container">
+                    <div class="chart-header">
+                        <div>
+                            <h3 class="chart-title">Evolución Mensual de Saldos</h3>
+                            <p class="chart-subtitle">Captaciones vs Colocaciones (últimos 12 meses)</p>
+                        </div>
+                    </div>
+                    <div class="chart-body">
+                        <canvas id="chartEvolucionSaldos"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- RENTABILIDAD POR SEGMENTO -->
+            <div class="col-lg-4 mb-4">
+                <div class="chart-container">
+                    <div class="chart-header">
+                        <div>
+                            <h3 class="chart-title">Rentabilidad por Segmento</h3>
+                            <p class="chart-subtitle">Margen bruto por segmento comercial</p>
+                        </div>
+                    </div>
+                    <div class="chart-body">
+                        <canvas id="chartRentabilidadSegmento"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <!-- DISTRIBUCIÓN GEOGRÁFICA -->
+            <div class="col-lg-6 mb-4">
+                <div class="chart-container">
+                    <div class="chart-header">
+                        <div>
+                            <h3 class="chart-title">Distribución Geográfica</h3>
+                            <p class="chart-subtitle">Top 10 departamentos por número de clientes</p>
+                        </div>
+                    </div>
+                    <div class="chart-body">
+                        <canvas id="chartDistribucionGeo"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- COMPOSICIÓN DE CARTERA -->
+            <div class="col-lg-6 mb-4">
+                <div class="chart-container">
+                    <div class="chart-header">
+                        <div>
+                            <h3 class="chart-title">Composición de Cartera</h3>
+                            <p class="chart-subtitle">Distribución de saldos por tipo de producto</p>
+                        </div>
+                    </div>
+                    <div class="chart-body">
+                        <canvas id="chartComposicionCartera"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TOP CLIENTES -->
+        <div class="row">
+            <div class="col-12">
+                <div class="table-container">
+                    <div class="chart-header">
+                        <div>
+                            <h3 class="chart-title">Top 20 Clientes Más Rentables</h3>
+                            <p class="chart-subtitle">Ranking de clientes por margen bruto</p>
+                        </div>
+                    </div>
+                    <table id="tableTopClientes" class="table table-striped table-hover">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Código Cliente</th>
+                                <th>Segmento</th>
+                                <th>Edad</th>
+                                <th>Ubicación</th>
+                                <th>Margen Bruto</th>
+                                <th>Saldo Total</th>
+                                <th>Productos</th>
+                                <th>Riesgo</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Se llenará dinámicamente -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container text-center">
+            <p>&copy; 2025 Dashboard BI Bancario | Proyecto de Inteligencia de Negocios</p>
+        </div>
+    </footer>
+
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <!-- Bootstrap 5 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+
+    <!-- DataTables -->
+    <script src="https://cdn.datatables.net/1.13.7/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.7/js/dataTables.bootstrap5.min.js"></script>
+
+    <!-- D3.js (para páginas con visualizaciones avanzadas) -->
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+
+    <!-- Utilities -->
+    <script src="/static/js/utils.js"></script>
+
+    <!-- Page Script -->
+    <script src="/static/js/home.js"></script>
+</body>
+</html>
