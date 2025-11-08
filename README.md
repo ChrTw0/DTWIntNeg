@@ -182,30 +182,30 @@ iconv -f LATIN1 -t UTF-8 archivo_origen.csv > archivo_destino.csv
 
 ```bash
 # 1. Crear sistema de auditoría
-psql -U postgres -d IntNeg -f "00_auditoria_logs.sql"
+psql -U postgres -d DataWareHouseIntNeg -f "00_auditoria_logs.sql"
 
 # 2. Crear tablas de staging
-psql -U postgres -d IntNeg -f "01 create_tables.sql"
+psql -U postgres -d DataWareHouseIntNeg -f "01 create_tables.sql"
 
 # 3. Cargar datos desde CSV
-psql -U postgres -d IntNeg -f "02_load_data_psql_copy.sql"
+psql -U postgres -d DataWareHouseIntNeg -f "02_load_data_psql_copy.sql"
 
 # 4. Crear modelo dimensional
-psql -U postgres -d IntNeg -f "03_create_datawarehouse.sql"
+psql -U postgres -d DataWareHouseIntNeg -f "03_create_datawarehouse.sql"
 
 # 5. Ejecutar ETL (con auditoría incluida)
-psql -U postgres -d IntNeg -f "04_etl_load_datawarehouse_v2.sql"
+psql -U postgres -d DataWareHouseIntNeg -f "04_etl_load_datawarehouse_v2.sql"
 
 # 6. Crear vistas analíticas
-psql -U postgres -d IntNeg -f "05_create_vistas_analiticas.sql"
+psql -U postgres -d DataWareHouseIntNeg -f "05_create_vistas_analiticas.sql"
 ```
 
 ### Re-Ejecución de ETL (Actualizaciones)
 
 ```bash
 # Solo ejecutar desde el paso 3
-psql -U postgres -d IntNeg -f "02_load_data_psql_copy.sql"
-psql -U postgres -d IntNeg -f "04_etl_load_datawarehouse_v2.sql"
+psql -U postgres -d DataWareHouseIntNeg -f "02_load_data_psql_copy.sql"
+psql -U postgres -d DataWareHouseIntNeg -f "04_etl_load_datawarehouse_v2.sql"
 ```
 
 ---
@@ -397,7 +397,7 @@ SELECT * FROM vw_validaciones_fallidas;
 ### Error: "encoding UTF8 does not match locale"
 **Solución**: Al crear la BD, especificar encoding:
 ```sql
-CREATE DATABASE IntNeg
+CREATE DATABASE DataWareHouseIntNeg
     WITH ENCODING 'UTF8'
     LC_COLLATE='Spanish_Peru.1252'
     LC_CTYPE='Spanish_Peru.1252';
@@ -434,4 +434,4 @@ Para consultas sobre el proyecto:
 
 ## 📝 Licencia
 
-Proyecto académico - Universidad [Nombre] - Curso de Inteligencia de Negocios - 2025
+Proyecto académico - Universidad Nacional de Ingeniería - Curso de Inteligencia de Negocios - 2025

@@ -47,7 +47,7 @@ Edita el archivo `.env` con tus credenciales de PostgreSQL:
 ```env
 DB_HOST=localhost
 DB_PORT=5432
-DB_NAME=IntNeg
+DB_NAME=DataWareHouseIntNeg
 DB_USER=postgres
 DB_PASSWORD=tu_password
 DB_SCHEMA=bza_intelligence
@@ -60,7 +60,7 @@ DB_SCHEMA=bza_intelligence
 run.bat
 ```
 
-**Opción B: Manual**
+**Opción B: Manual (Recomendado)**
 ```bash
 # Crear entorno virtual
 python -m venv venv
@@ -284,7 +284,7 @@ async function loadMiAnalisis() {
 sc query postgresql-x64-17
 
 # Conectar manualmente para probar
-psql -U postgres -d IntNeg
+psql -U postgres -d DataWareHouseIntNeg
 ```
 
 ### Error: "ModuleNotFoundError: No module named 'fastapi'"
